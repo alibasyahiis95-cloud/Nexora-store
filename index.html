@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXORA STORE — Elite Cheat Arsenal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020208;
+  --bg-2:#06061a;
+  --cyan:#00F2FE;
+  --purple:#A855F7;
+  --pink:#FF00FF;
+  --blue:#3B82F6;
+  --green:#22ff88;
+  --red:#ff2b4a;
+  --txt:#dbe7ff;
+  --muted:#7a86a8;
+  --card:rgba(10,10,20,0.6);
+  --border:rgba(0,242,254,0.25);
+  --border-strong:rgba(0,242,254,0.6);
+  --glow-cyan:0 0 12px rgba(0,242,254,.55), 0 0 32px rgba(0,242,254,.25);
+  --glow-purple:0 0 14px rgba(168,85,247,.55), 0 0 32px rgba(168,85,247,.25);
+  --grad:linear-gradient(135deg,var(--cyan),var(--purple));
+  --grad-btn:linear-gradient(135deg,var(--blue),var(--purple));
+  --grad-btn-2:linear-gradient(135deg,var(--cyan),var(--purple));
+  --font-h:'Orbitron',sans-serif;
+  --font-b:'Exo 2',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--font-b);min-height:100%;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(168,85,247,.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(0,242,254,.14), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(255,0,255,.10), transparent 60%),
+    var(--bg);
+  position:relative;
+}
+/* grid bg */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,242,254,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,242,254,.06) 1px, transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at center, #000 40%, transparent 85%);
+  animation:gridmove 18s linear infinite;
+}
+@keyframes gridmove{from{background-position:0 0,0 0}to{background-position:42px 42px,42px 42px}}
+
+h1,h2,h3,h4,.h{font-family:var(--font-h);letter-spacing:.06em;text-transform:uppercase}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:rgba(2,2,10,.55);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1200px;margin:0 auto;padding:14px 18px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+}
+.logo{font-family:var(--font-h);font-weight:900;font-size:18px;letter-spacing:.12em;cursor:pointer;user-select:none}
+.logo .sq{color:var(--cyan);text-shadow:var(--glow-cyan)}
+.status{
+  display:none;align-items:center;gap:8px;font-family:var(--font-h);font-size:12px;letter-spacing:.2em;color:#bff8ff;
+  padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(0,242,254,.05);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.right{justify-self:end}
+.btn{
+  font-family:var(--font-h);letter-spacing:.14em;font-size:12px;text-transform:uppercase;
+  padding:10px 16px;border-radius:10px;cursor:pointer;border:1px solid var(--cyan);
+  background:transparent;color:var(--cyan);transition:.25s;
+}
+.btn:hover{box-shadow:var(--glow-cyan);background:rgba(0,242,254,.08)}
+.btn-primary{
+  border:none;color:#fff;background:var(--grad-btn);
+  box-shadow:0 0 0 rgba(0,0,0,0);
+}
+.btn-primary:hover{box-shadow:0 0 18px rgba(59,130,246,.55), 0 0 36px rgba(168,85,247,.45)}
+.btn-grad{
+  border:none;color:#02121a;background:var(--grad-btn-2);font-weight:700;
+}
+.btn-grad:hover{box-shadow:var(--glow-cyan), var(--glow-purple)}
+
+@media(min-width:720px){ .status{display:inline-flex} }
+
+/* HERO */
+.hero{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:56px 18px 28px;text-align:center}
+.hero h1{
+  font-size:clamp(34px,7vw,72px);font-weight:900;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(0,242,254,.25));
+  position:relative;display:inline-block;
+}
+.hero h1::before,.hero h1::after{
+  content:attr(data-text);position:absolute;inset:0;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;mix-blend-mode:screen;opacity:.6;
+}
+.hero h1::before{animation:glitch 4.2s infinite;text-shadow:-2px 0 var(--pink)}
+.hero h1::after{animation:glitch2 5.1s infinite;text-shadow:2px 0 var(--cyan)}
+@keyframes glitch{0%,92%,100%{transform:translate(0)}93%{transform:translate(-2px,1px)}95%{transform:translate(2px,-1px)}97%{transform:translate(-1px,0)}}
+@keyframes glitch2{0%,90%,100%{transform:translate(0)}91%{transform:translate(2px,-1px)}94%{transform:translate(-2px,1px)}96%{transform:translate(1px,0)}}
+
+.sub{margin-top:14px;color:#a9b6d8;font-size:clamp(13px,1.6vw,16px);letter-spacing:.04em}
+.stats{
+  margin:26px auto 0;max-width:760px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  font-family:var(--font-h);font-size:11px;letter-spacing:.2em;color:#cfeaff;
+}
+.stats span{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:rgba(0,242,254,.04)}
+.stats b{color:var(--cyan)}
+
+/* GRID */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:30px 18px 80px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:22px 20px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  transform-style:preserve-3d;will-change:transform;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:-1px;border-radius:16px;padding:1px;
+  background:linear-gradient(135deg,rgba(0,242,254,.0),rgba(168,85,247,.0));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;transition:.3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--glow-cyan);border-color:var(--border-strong)}
+.card:hover::before{background:linear-gradient(135deg,rgba(0,242,254,.6),rgba(168,85,247,.6))}
+
+.badge{
+  position:absolute;top:14px;right:14px;font-family:var(--font-h);font-size:10px;letter-spacing:.2em;
+  padding:5px 9px;border-radius:6px;border:1px solid;
+}
+.badge.new{color:var(--cyan);border-color:var(--cyan);box-shadow:var(--glow-cyan);background:rgba(0,242,254,.08)}
+.badge.hot{color:var(--pink);border-color:var(--pink);box-shadow:0 0 12px rgba(255,0,255,.5);background:rgba(255,0,255,.08)}
+
+.pname{font-family:var(--font-h);font-weight:900;font-size:22px;color:var(--cyan);text-shadow:var(--glow-cyan);margin-bottom:14px;line-height:1.1}
+
+.select{
+  width:100%;background:rgba(0,242,254,.04);color:#e7f7ff;border:1px solid var(--border-strong);
+  padding:11px 12px;border-radius:10px;font-family:var(--font-h);font-size:12px;letter-spacing:.12em;
+  outline:none;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.select:focus{box-shadow:var(--glow-cyan)}
+
+.feat{list-style:none;margin:14px 0 16px;display:grid;gap:8px;font-size:14px;color:#cfd9f5}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+.feat li::before{content:"✓";color:var(--cyan);text-shadow:var(--glow-cyan);font-weight:700}
+
+.buy{width:100%;padding:12px 14px;border-radius:10px}
+
+/* MODAL */
+.overlay{
+  position:fixed;inset:0;z-index:100;background:rgba(2,2,10,.7);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:520px;background:linear-gradient(180deg,rgba(6,6,20,.95),rgba(2,2,10,.95));
+  border:1px solid var(--border-strong);border-radius:14px;padding:22px;color:#cfeaff;
+  font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  box-shadow:var(--glow-cyan), inset 0 0 40px rgba(0,242,254,.06);
+  max-height:92vh;overflow-y:auto;
+}
+.modal h3{font-family:var(--font-h);color:var(--cyan);letter-spacing:.18em;font-size:16px;margin-bottom:14px;text-shadow:var(--glow-cyan)}
+.alert{
+  border:1px solid rgba(59,130,246,.6);background:rgba(59,130,246,.1);color:#cfe1ff;
+  padding:10px 12px;border-radius:8px;font-size:12px;letter-spacing:.1em;margin-bottom:14px;font-family:var(--font-h)
+}
+.field{margin-bottom:12px}
+.field label{display:block;font-family:var(--font-h);font-size:11px;letter-spacing:.18em;color:#9ad8e8;margin-bottom:6px}
+.input{
+  width:100%;background:rgba(0,242,254,.04);color:#e7f7ff;border:1px solid var(--border);
+  border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;
+}
+.input:focus{border-color:var(--cyan);box-shadow:var(--glow-cyan)}
+.dashed{
+  border:1px dashed var(--cyan);border-radius:10px;padding:12px;margin:10px 0 14px;
+  background:rgba(0,242,254,.05);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.dashed b{color:var(--cyan);font-family:var(--font-h);letter-spacing:.1em}
+.copy{
+  background:transparent;border:1px solid var(--cyan);color:var(--cyan);
+  padding:6px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-family:var(--font-h);letter-spacing:.15em;
+}
+.copy:hover{box-shadow:var(--glow-cyan)}
+.qr{
+  margin:12px auto;width:200px;height:200px;border-radius:14px;border:2px solid var(--cyan);
+  box-shadow:var(--glow-cyan);display:flex;align-items:center;justify-content:center;background:#fff;padding:10px;
+}
+.qr img{width:100%;height:100%;object-fit:contain}
+.x{
+  position:absolute;top:8px;right:10px;background:none;border:none;color:var(--cyan);font-size:22px;cursor:pointer
+}
+.modal-wrap{position:relative}
+
+.dl{display:none;margin-top:10px}
+.dl.show{display:block;animation:fade .3s}
+
+/* ADMIN */
+.admin{
+  position:fixed;inset:0;z-index:90;background:#000810;color:var(--green);
+  font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;display:none;overflow:auto;
+}
+.admin.show{display:block}
+.admin-top{
+  display:flex;justify-content:space-between;align-items:center;padding:14px 18px;
+  border-bottom:1px solid rgba(0,255,136,.25);position:sticky;top:0;background:#000810;z-index:2
+}
+.admin-top h2{color:var(--green);font-family:var(--font-h);letter-spacing:.2em;font-size:14px;text-shadow:0 0 10px var(--green)}
+.admin-cols{display:grid;grid-template-columns:1fr;gap:0;min-height:calc(100vh - 56px)}
+@media(min-width:900px){.admin-cols{grid-template-columns:1fr 1fr}}
+.col{padding:18px;border-right:1px solid rgba(0,255,136,.15)}
+.col h3{color:var(--green);font-family:var(--font-h);letter-spacing:.2em;font-size:12px;margin-bottom:12px;text-shadow:0 0 8px var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px;border-bottom:1px dashed rgba(0,255,136,.2);text-align:left;vertical-align:top}
+th{color:#9bffd0;text-transform:uppercase;letter-spacing:.15em;font-size:10px}
+.ban,.unban{padding:5px 10px;border-radius:5px;border:1px solid;background:transparent;cursor:pointer;font-family:inherit;font-size:11px}
+.ban{color:var(--red);border-color:var(--red)}
+.ban:hover{background:rgba(255,43,74,.15);box-shadow:0 0 10px var(--red)}
+.unban{color:var(--blue);border-color:var(--blue)}
+.unban:hover{background:rgba(59,130,246,.15);box-shadow:0 0 10px var(--blue)}
+.empty{opacity:.6;font-style:italic;padding:8px 0}
+
+/* BANNED */
+.banned{
+  position:fixed;inset:0;z-index:200;background:#000;color:var(--red);
+  display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;
+}
+.banned.show{display:flex}
+.banned h1{font-family:var(--font-h);font-size:clamp(40px,12vw,110px);letter-spacing:.1em;text-shadow:0 0 20px var(--red),0 0 60px var(--red);animation:flick 2s infinite}
+.banned p{margin-top:14px;font-family:var(--font-h);letter-spacing:.25em;font-size:12px;color:#ff8a9a}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.7}}
+
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:30px 18px 40px;font-size:12px;letter-spacing:.15em}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:rgba(0,242,254,.12);border:1px solid var(--cyan);color:var(--cyan);
+  padding:10px 16px;border-radius:10px;font-family:var(--font-h);font-size:12px;letter-spacing:.15em;
+  z-index:300;opacity:0;transition:.3s;pointer-events:none;box-shadow:var(--glow-cyan)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+.hitem{border:1px solid var(--border);border-radius:10px;padding:12px;background:rgba(0,242,254,.04);font-family:var(--font-b)}
+.hitem .hp{font-family:var(--font-h);color:var(--cyan);font-size:14px;letter-spacing:.1em;text-shadow:var(--glow-cyan);margin-bottom:4px}
+.hitem .hmeta{font-size:12px;color:#a9b6d8;line-height:1.5}
+.hitem .hmeta b{color:#e7f7ff}
+.hitem .hbtn{margin-top:10px;display:block;text-align:center;text-decoration:none;padding:9px 12px;border-radius:8px;font-family:var(--font-h);font-size:11px;letter-spacing:.15em;background:var(--grad-btn);color:#fff;border:none;cursor:pointer}
+.hitem .hbtn:hover{box-shadow:0 0 14px rgba(168,85,247,.55)}
+.hempty{text-align:center;color:var(--muted);font-family:var(--font-h);letter-spacing:.18em;font-size:12px;padding:18px 0}
+
+.pd-overlay{position:fixed;inset:0;z-index:400;background:rgba(2,2,10,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.pd-overlay.show{display:flex;animation:fade .2s ease}
+.pd-box{width:100%;max-width:380px;background:linear-gradient(180deg,rgba(6,6,20,.96),rgba(2,2,10,.96));border:1px solid var(--border-strong);border-radius:12px;padding:20px;box-shadow:var(--glow-cyan)}
+.pd-box h4{font-family:var(--font-h);color:var(--cyan);letter-spacing:.18em;font-size:14px;margin-bottom:12px;text-shadow:var(--glow-cyan)}
+.pd-box p{font-size:13px;color:#cfeaff;margin-bottom:14px;line-height:1.5}
+.pd-actions{display:flex;gap:10px;margin-top:14px}
+.pd-actions button{flex:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" id="logo">NEXORA <span class="sq">STORE</span></div>
+    <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
+    <div class="right" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" onclick="openHistory()">RIWAYAT</button><button class="btn" onclick="ownerLogin()">OWNER LOGIN</button></div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 data-text="ELITE CHEAT ARSENAL">ELITE CHEAT ARSENAL</h1>
+  <p class="sub">Military Grade Tools. Zero Detection. Instant Deploy.</p>
+  <div class="stats">
+    <span><b>127+</b> ACTIVE USERS</span>
+    <span><b>99.9%</b> UPTIME</span>
+    <span><b>24/7</b> SUPPORT</span>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© NEXORA STORE — ELITE OPERATIONS DIVISION</footer>
+
+<!-- PURCHASE MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal-wrap" style="width:100%;max-width:520px">
+    <div class="modal">
+      <button class="x" onclick="closeModal()">✕</button>
+      <h3>KONFIRMASI PEMBELIAN</h3>
+      <div class="alert">METODE PEMBAYARAN: ONLY DANA</div>
+      <div class="field"><label>Nama Pengguna</label><input class="input" id="f_name" placeholder="Nama in-game / nickname"></div>
+      <div class="field"><label>Gmail</label><input class="input" id="f_mail" placeholder="kamu@gmail.com"></div>
+      <div class="field"><label>Produk Pilihan</label><input class="input" id="f_prod" readonly></div>
+      <div class="dashed">
+        <div>Hubungi Owner via WhatsApp:<br><b>wa.me/6285943491427</b></div>
+        <button class="copy" onclick="copyWA()">COPY</button>
+      </div>
+
+      <button class="btn btn-grad buy" onclick="submitOrder()">SELESAI & SALIN LINK WA</button>
+      <div class="dl" id="dlbox">
+        <a id="dlbtn" href="#" target="_blank" rel="noopener" class="btn btn-primary buy" style="display:block;text-align:center;margin-top:12px;text-decoration:none">⬇ DOWNLOAD PRODUK</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="overlay" id="hoverlay">
+  <div class="modal-wrap" style="width:100%;max-width:560px">
+    <div class="modal">
+      <button class="x" onclick="closeHistory()">✕</button>
+      <h3>RIWAYAT PESANAN <span id="hcount" style="color:#9ad8e8;font-size:11px;margin-left:6px"></span></h3>
+      <div class="dashed">
+        <div>KONTAK OWNER WA:<br><b>wa.me/6285943491427</b></div>
+        <button class="copy" onclick="copyWA()">COPY</button>
+      </div>
+      <div id="hlist" style="display:grid;gap:10px;margin-top:6px"></div>
+      <button id="hclear" class="btn" style="width:100%;margin-top:14px;border-color:var(--red);color:var(--red)" onclick="clearHistory()">HAPUS SEMUA RIWAYAT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin" id="admin">
+  <div class="admin-top">
+    <h2>// NEXORA COMMAND CENTER</h2>
+    <button class="btn" onclick="closeAdmin()">EXIT</button>
+  </div>
+  <div class="admin-cols">
+    <div class="col">
+      <h3>&gt; USER LOGS</h3>
+      <table id="logs"></table>
+    </div>
+    <div class="col" style="border-right:none">
+      <h3>&gt; BLACKLIST DATABASE</h3>
+      <table id="bans"></table>
+    </div>
+  </div>
+</div>
+
+<!-- BANNED SCREEN -->
+<div class="banned" id="banned">
+  <h1>ACCESS DENIED</h1>
+  <p>DEVICE OR ACCOUNT BLACKLISTED BY COMMAND</p>
+</div>
+
+<!-- CUSTOM DIALOG -->
+<div class="pd-overlay" id="pd"><div class="pd-box">
+  <h4 id="pdTitle">PROMPT</h4>
+  <p id="pdMsg"></p>
+  <input class="input" id="pdInput" />
+  <div class="pd-actions">
+    <button class="btn" id="pdCancel">BATAL</button>
+    <button class="btn btn-grad" id="pdOk">OK</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast">COPIED</div>
+
+<script>
+/* ============ DATA ============ */
+const PRODUCTS = [
+  {id:'xyz', name:'XYZ CHEATS', tag:'NEW', link:'https://www.mediafire.com/file/4pe5oia8acpglwp/XYZ+Cheats+APK.apk/file',
+    prices:[['3D',35000],['7D',55000],['15D',75000],['30D',135000]],
+    feats:['Aimbot Presisi Tinggi','Wallhack & ESP','Anti Banned System','Auto Update']},
+  {id:'br', name:'BR MODS', tag:'HOT', link:'https://www.mediafire.com/file/8cdreyxqpc5fzv3/brmods.apk/file',
+    prices:[['1D',25000],['7D',65000],['10D',105000],['30D',135000]],
+    feats:['Battle Royale Suite','Magic Bullet','No Recoil','Speed Hack']},
+  {id:'drr', name:'DRIP CLIENT ROOT', tag:'', link:'https://www.mediafire.com/file/z55sznkzi9owne5/DRIP+CLIENT+ROOT.apk/file',
+    prices:[['1D',25000],['7D',65000],['30D',165000]],
+    feats:['Root Mode Power','Full Memory Access','Bypass Premium','Stealth Engine']},
+  {id:'drn', name:'DRIP CLIENT NO ROOT', tag:'', link:'https://www.mediafire.com/file/wqd0oajklddqerc/DRIPCLIENT_v3.5_NEW.apks/file',
+    prices:[['1D',25000],['3D',35000],['7D',60000],['15D',110000],['30D',160000]],
+    feats:['No Root Required','Easy Inject','Auto Bypass','Anti Detect v3.5']},
+  {id:'hg', name:'HG CHEATS NON ROOT', tag:'', link:'https://www.mediafire.com/file/hw0s0tght9ktauu/BYPASS+AP.apk/file',
+    prices:[['1D',25000],['7D',50000],['10D',70000],['30D',110000]],
+    feats:['Bypass AP Active','Non Root Safe','Quick Load','Low CPU']},
+  {id:'ph', name:'PRIME HOOK NON ROOT', tag:'', link:'https://www.mediafire.com/file/jxusnmum2p209x3/PMD-V33-RELEASE.apks/file',
+    prices:[['1D',25000],['3D',30000],['7D',50000],['10D',60000]],
+    feats:['Prime Hook v33','Realtime Injection','Stable Build','24/7 Update']},
+];
+
+const DANA = '085943491427';
+const WA_LINK = 'https://wa.me/6285943491427';
+const QR_SRC = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent('DANA:'+DANA);
+
+/* ============ STORAGE ============ */
+const _mem={};
+const SS={
+  get(k){try{return localStorage.getItem(k);}catch(e){return _mem[k]||null;}},
+  set(k,v){try{localStorage.setItem(k,v);}catch(e){_mem[k]=v;}},
+};
+const LS = {
+  logs: () => { try{return JSON.parse(SS.get('nx_logs')||'[]');}catch(e){return [];} },
+  setLogs: v => SS.set('nx_logs', JSON.stringify(v)),
+  bans: () => { try{return JSON.parse(SS.get('nx_bans')||'[]');}catch(e){return [];} },
+  setBans: v => SS.set('nx_bans', JSON.stringify(v)),
+};
+
+/* ============ RENDER GRID ============ */
+const grid = document.getElementById('grid');
+PRODUCTS.forEach(p=>{
+  const opts = p.prices.map(([d,h])=>`<option value="${d}|${h}">${d} — Rp ${h.toLocaleString('id-ID')}</option>`).join('');
+  const feats = p.feats.map(f=>`<li>${f}</li>`).join('');
+  const badge = p.tag ? `<span class="badge ${p.tag==='NEW'?'new':'hot'}">${p.tag}</span>` : '';
+  const el = document.createElement('div');
+  el.className='card';
+  el.dataset.id=p.id;
+  el.innerHTML = `
+    ${badge}
+    <div class="pname">${p.name}</div>
+    <select class="select" data-sel>${opts}</select>
+    <ul class="feat">${feats}</ul>
+    <button class="btn btn-primary buy" data-buy>BELI SEKARANG</button>
+  `;
+  el.querySelector('[data-buy]').addEventListener('click',()=>openModal(p, el.querySelector('[data-sel]').value));
+  // 3D tilt
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`translateY(-6px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+  });
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+  grid.appendChild(el);
+});
+
+/* ============ MODAL ============ */
+let current = null;
+function openModal(p, sel){
+  if(isBanned()) return showBanned();
+  current = {p, sel};
+  const [d,h] = sel.split('|');
+  document.getElementById('f_prod').value = `${p.name} — ${d} — Rp ${Number(h).toLocaleString('id-ID')}`;
+  let me={};try{me=JSON.parse(SS.get('nx_me')||'{}');}catch(e){}
+  document.getElementById('f_name').value=me.name||'';
+  document.getElementById('f_mail').value=me.mail||'';
+  document.getElementById('dlbox').classList.remove('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('show')}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
+
+function copyDana(){
+  const txt=DANA;
+  const done=()=>toast('NOMOR DANA DISALIN');
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+    } else { fallbackCopy(txt,done); }
+  }catch(e){ fallbackCopy(txt,done); }
+}
+function copyWA(){
+  const txt=WA_LINK;
+  const done=()=>toast('LINK WA DISALIN');
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+    } else { fallbackCopy(txt,done); }
+  }catch(e){ fallbackCopy(txt,done); }
+}
+function fallbackCopy(txt,cb){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';ta.style.left='-9999px';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);cb&&cb();
+}
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600);
+}
+function submitOrder(){
+  const name=document.getElementById('f_name').value.trim();
+  const mail=document.getElementById('f_mail').value.trim();
+  if(!name||!mail){toast('LENGKAPI DATA');return;}
+  if(!current) return;
+  const [d,h]=current.sel.split('|');
+  const log={ts:Date.now(),name,mail,product:current.p.name,duration:d,price:Number(h)};
+  const logs=LS.logs();logs.unshift(log);LS.setLogs(logs);
+  SS.set('nx_me',JSON.stringify({name,mail}));
+  copyWA();
+  const dl=document.getElementById('dlbtn');
+  dl.href=current.p.link;
+  document.getElementById('dlbox').classList.add('show');
+  toast('TERCATAT — LINK WA DISALIN');
+}
+
+/* ============ ADMIN ============ */
+document.getElementById('logo').addEventListener('click',ownerLogin);
+function ownerLogin(){
+  pdPrompt('OWNER ACCESS','Masukkan password owner:',true).then(pw=>{
+    if(pw===null) return;
+    if(pw==='owner567') openAdmin();
+    else toast('AKSES DITOLAK');
+  });
+}
+function openAdmin(){renderAdmin();document.getElementById('admin').classList.add('show')}
+function closeAdmin(){document.getElementById('admin').classList.remove('show')}
+
+function renderAdmin(){
+  const logs=LS.logs(),bans=LS.bans();
+  const lt=document.getElementById('logs');
+  lt.innerHTML = `<tr><th>WAKTU</th><th>USER</th><th>GMAIL</th><th>PRODUK</th><th>AKSI</th></tr>` +
+    (logs.length?logs.map((l,i)=>`
+      <tr>
+        <td>${new Date(l.ts).toLocaleString('id-ID')}</td>
+        <td>${esc(l.name)}</td>
+        <td>${esc(l.mail)}</td>
+        <td>${esc(l.product)} (${l.duration})</td>
+        <td><button class="ban" onclick="ban('${esc(l.mail)}',${i})">BAN</button></td>
+      </tr>`).join(''):`<tr><td colspan="5" class="empty">// no logs</td></tr>`);
+
+  const bt=document.getElementById('bans');
+  bt.innerHTML = `<tr><th>ID</th><th>TARGET</th><th>WAKTU</th><th>AKSI</th></tr>` +
+    (bans.length?bans.map((b,i)=>`
+      <tr>
+        <td>#${String(i+1).padStart(3,'0')}</td>
+        <td>${esc(b.target)}</td>
+        <td>${new Date(b.ts).toLocaleString('id-ID')}</td>
+        <td><button class="unban" onclick="unban(${i})">UNBAN</button></td>
+      </tr>`).join(''):`<tr><td colspan="4" class="empty">// no bans</td></tr>`);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function ban(target){
+  const bans=LS.bans();
+  if(!bans.find(b=>b.target===target)){bans.unshift({target,ts:Date.now()});LS.setBans(bans);}
+  // mark self banned if matches stored device id (simple: mark mail in localStorage)
+  SS.set('nx_me_mail', SS.get('nx_me_mail')||'');
+  renderAdmin();toast('USER DIBANNED');
+}
+function unban(i){const b=LS.bans();b.splice(i,1);LS.setBans(b);renderAdmin();toast('UNBAN OK');}
+
+/* ============ BANNED CHECK ============ */
+function isBanned(){
+  const mail=(document.getElementById('f_mail')?.value||'').trim();
+  if(!mail) return false;
+  return LS.bans().some(b=>b.target===mail);
+}
+function showBanned(){document.getElementById('banned').classList.add('show')}
+
+
+/* ============ HISTORY (USER) ============ */
+function openHistory(){renderHistory();document.getElementById('hoverlay').classList.add('show')}
+function closeHistory(){document.getElementById('hoverlay').classList.remove('show')}
+document.getElementById('hoverlay').addEventListener('click',e=>{if(e.target.id==='hoverlay')closeHistory()});
+function findProductLink(name){const p=PRODUCTS.find(x=>x.name===name);return p?p.link:'#'}
+function renderHistory(){
+  const logs=LS.logs();
+  document.getElementById('hcount').textContent='('+logs.length+')';
+  const wrap=document.getElementById('hlist');
+  if(!logs.length){wrap.innerHTML='<div class="hempty">// BELUM ADA PESANAN</div>';return;}
+  wrap.innerHTML=logs.map(l=>`
+    <div class="hitem">
+      <div class="hp">${esc(l.product)} — ${esc(l.duration)}</div>
+      <div class="hmeta">
+        Harga: <b>Rp ${Number(l.price).toLocaleString('id-ID')}</b><br>
+        User: <b>${esc(l.name)}</b> · <b>${esc(l.mail)}</b><br>
+        Waktu: <b>${new Date(l.ts).toLocaleString('id-ID')}</b>
+      </div>
+      <a class="hbtn" href="${findProductLink(l.product)}" target="_blank" rel="noopener">DOWNLOAD ULANG</a>
+    </div>`).join('');
+}
+function clearHistory(){
+  pdPrompt('HAPUS RIWAYAT','Yakin hapus semua riwayat pesanan?',false).then(ok=>{
+    if(!ok) return;
+    LS.setLogs([]);renderHistory();toast('RIWAYAT DIHAPUS');
+  });
+}
+
+
+/* ============ CUSTOM DIALOG ============ */
+function pdPrompt(title,msg,withInput){
+  return new Promise(res=>{
+    const pd=document.getElementById('pd');
+    document.getElementById('pdTitle').textContent=title;
+    document.getElementById('pdMsg').textContent=msg;
+    const inp=document.getElementById('pdInput');
+    inp.style.display=withInput?'block':'none';
+    inp.value='';inp.type=withInput==='password'||/password/i.test(msg)?'password':'text';
+    pd.classList.add('show');
+    if(withInput) setTimeout(()=>inp.focus(),50);
+    const cleanup=v=>{pd.classList.remove('show');ok.onclick=cancel.onclick=null;inp.onkeydown=null;res(v);};
+    const ok=document.getElementById('pdOk');
+    const cancel=document.getElementById('pdCancel');
+    ok.onclick=()=>cleanup(withInput?inp.value:true);
+    cancel.onclick=()=>cleanup(withInput?null:false);
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok.click();}};
+  });
+}
+</script>
+</body>
+</html>
